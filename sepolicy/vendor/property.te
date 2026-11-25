@@ -5,3 +5,8 @@ vendor_public_prop(vendor_mlipay_prop)
 vendor_restricted_prop(vendor_batterysecret_prop)
 
 vendor_restricted_prop(vendor_fingerprint_prop)
+
+# Written by XiaomiParts, read by mt6895_thermal_ctrl.
+# Declared as a public property so system_app (coredomain) may set it while
+# the vendor daemon keeps read access.
+system_public_prop(vendor_mt6895_thermal_prop)

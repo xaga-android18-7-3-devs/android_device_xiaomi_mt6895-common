@@ -20,9 +20,9 @@
     <string name="app_name">Xiaomi Parts</string>
 
     <!-- Thermal Profiles -->
-    <string name="thermal_title">Thermal profiles</string>
+    <string name="thermal_title">Thermal</string>
     <string name="thermal_enable">Use thermal profiles</string>
-    <string name="thermal_summary">Per-app thermal profile configuration</string>
+    <string name="thermal_summary">Little cores, peak frequency and thermal daemon</string>
     <string name="thermal_switch_summary">Apply thermal profiles automatically for selected apps</string>
     <string name="thermal_search_hint">Search apps</string>
     <string name="thermal_clear_search">Clear search</string>
@@ -40,6 +40,17 @@
     <string name="thermal_navigation">Navigation</string>
     <string name="thermal_streaming">Streaming</string>
     <string name="thermal_video">Video</string>
+    <string name="thermal_little_online_title">Use little cores</string>
+    <string name="thermal_little_online_summary">Keep CPU 0–3 online; turn off to run everything on the big cores</string>
+    <string name="thermal_peak_title">Force peak CPU frequency</string>
+    <string name="thermal_peak_summary">Pin the online CPUs to their maximum frequency (performance governor)</string>
+    <string name="thermal_mithermald_title">Use mi_thermald</string>
+    <string name="thermal_mithermald_summary">Run Xiaomi\'s thermal daemon, which also provides the per-app thermal profiles</string>
+    <string name="thermal_mithermald_locked_summary">Forced off while peak CPU frequency is enabled</string>
+    <string name="thermal_profiles_locked_summary">Available only while mi_thermald is running</string>
+    <string name="thermal_profiles_title">Thermal profiles</string>
+    <string name="thermal_profiles_summary">Per-app thermal profiles</string>
+    <string name="thermal_profiles_summary_disabled">Enable mi_thermald to configure per-app profiles</string>
     <string name="thermal_reset">Reset to defaults</string>
     <string name="thermal_reset_message">Restore automatic thermal profiles for all apps?</string>
 </resources>

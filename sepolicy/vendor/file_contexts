@@ -156,3 +156,4 @@
 
 # Thermal
 /vendor/bin/mi_thermald                                                   u:object_r:vendor_mi_thermald_exec:s0
+/vendor/bin/mt6895_thermal_ctrl                                        u:object_r:vendor_mt6895_thermal_ctrl_exec:s0

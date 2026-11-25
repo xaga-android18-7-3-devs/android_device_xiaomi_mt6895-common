@@ -19,8 +19,10 @@ class BootCompletedReceiver : BroadcastReceiver() {
         Log.d(TAG, "Received intent: ${intent.action}")
         if (intent.action != Intent.ACTION_LOCKED_BOOT_COMPLETED) return
 
-        Log.i(TAG, "Boot completed, starting service")
-        ThermalUtils.getInstance(context).startService()
+        Log.i(TAG, "Boot completed, syncing thermal control and starting service")
+        val thermalUtils = ThermalUtils.getInstance(context)
+        thermalUtils.syncProperties()
+        thermalUtils.startService()
     }
 
     companion object {

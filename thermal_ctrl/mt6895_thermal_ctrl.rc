@@ -1,0 +1,8 @@
+service mt6895_thermal_ctrl /vendor/bin/mt6895_thermal_ctrl
+    class main
+    user root
+    group system
+    disabled
+
+on boot
+    start mt6895_thermal_ctrl

@@ -1,0 +1,23 @@
+//
+// Copyright (C) 2026 The uwuAOSP Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "mt6895_thermal_ctrl",
+    srcs: [
+        "mt6895_thermal_ctrl.cpp",
+    ],
+    vendor: true,
+    init_rc: [
+        "mt6895_thermal_ctrl.rc",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

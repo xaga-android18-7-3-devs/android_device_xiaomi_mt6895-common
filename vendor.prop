@@ -230,6 +230,11 @@ ro.hardware.kmsetkey=beanpod
 ro.hardware.gatekeeper=beanpod
 ro.vendor.mtk_microtrust_tee_support=1
 
+# Thermal
+persist.vendor.mt6895_thermal.cpu_little_online=0
+persist.vendor.mt6895_thermal.cpu_peak=0
+persist.vendor.mt6895_thermal.mi_thermald=0
+
 # USB
 vendor.usb.vid=0x2717
 vendor.usb.pid=0xFF08

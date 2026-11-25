@@ -1,0 +1,20 @@
+type vendor_mt6895_thermal_ctrl, domain;
+type vendor_mt6895_thermal_ctrl_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_mt6895_thermal_ctrl)
+
+# CPU hotplug and cpufreq control
+r_dir_file(vendor_mt6895_thermal_ctrl, sysfs)
+r_dir_file(vendor_mt6895_thermal_ctrl, sysfs_devices_system_cpu)
+allow vendor_mt6895_thermal_ctrl sysfs_devices_system_cpu:file rw_file_perms;
+
+# Configuration written by XiaomiParts
+get_prop(vendor_mt6895_thermal_ctrl, vendor_mt6895_thermal_prop)
+
+# init.svc.vendor.thermal-hal (Mediatek thermal HAL state)
+get_prop(vendor_mt6895_thermal_ctrl, vendor_default_prop)
+
+# sys.boot_completed - never take the little cores down during boot
+get_prop(vendor_mt6895_thermal_ctrl, boot_status_prop)
+
+write_logd(vendor_mt6895_thermal_ctrl)

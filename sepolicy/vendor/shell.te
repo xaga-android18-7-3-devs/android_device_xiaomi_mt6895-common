@@ -1,0 +1,4 @@
+# Let adb shell inspect the thermal control properties on debug builds.
+userdebug_or_eng(`
+    get_prop(shell, vendor_mt6895_thermal_prop)
+')

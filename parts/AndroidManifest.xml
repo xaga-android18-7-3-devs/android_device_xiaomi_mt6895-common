@@ -51,6 +51,11 @@
                 android:resource="@string/thermal_summary" />
         </activity>
 
+        <activity
+            android:name=".thermal.ThermalProfilesActivity"
+            android:label="@string/thermal_profiles_title"
+            android:exported="false" />
+
         <service
             android:name=".thermal.ThermalService"
             android:permission="ThermalService">

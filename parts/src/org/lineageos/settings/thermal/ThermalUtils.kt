@@ -10,9 +10,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.os.SystemProperties
 import android.os.UserHandle
 import android.provider.MediaStore
 import android.telecom.TelecomManager
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import org.lineageos.settings.R
@@ -41,6 +43,39 @@ private constructor(
             }
         }
 
+    var littleCoresOnline: Boolean = sharedPrefs.getBoolean(THERMAL_LITTLE_ONLINE, false)
+        set(value) {
+            if (field == value) return
+            field = value
+            sharedPrefs.edit().putBoolean(THERMAL_LITTLE_ONLINE, value).apply()
+            writeBoolProperty(PROP_LITTLE_ONLINE, value)
+        }
+
+    var forcePeak: Boolean = sharedPrefs.getBoolean(THERMAL_FORCE_PEAK, false)
+        set(value) {
+            if (field == value) return
+            field = value
+            sharedPrefs.edit().putBoolean(THERMAL_FORCE_PEAK, value).apply()
+            writeBoolProperty(PROP_FORCE_PEAK, value)
+            applyMiThermaldState()
+        }
+
+    var miThermaldEnabled: Boolean = sharedPrefs.getBoolean(THERMAL_MI_THERMALD, false)
+        set(value) {
+            if (field == value) return
+            field = value
+            sharedPrefs.edit().putBoolean(THERMAL_MI_THERMALD, value).apply()
+            applyMiThermaldState()
+        }
+
+    /** mi_thermald is opted into by the user, but forcing peak frequency disables it. */
+    val miThermaldActive: Boolean
+        get() = miThermaldEnabled && !forcePeak
+
+    /** Per-app thermal profiles are mi_thermald's own feature, so they need it running. */
+    val profilesActive: Boolean
+        get() = enabled && miThermaldActive
+
     var value: String = readValue()
         set(value) {
             if (field == value) return
@@ -49,8 +84,37 @@ private constructor(
             startService()
         }
 
+    fun syncProperties() {
+        writeBoolProperty(PROP_LITTLE_ONLINE, littleCoresOnline)
+        writeBoolProperty(PROP_FORCE_PEAK, forcePeak)
+        writeBoolProperty(PROP_MI_THERMALD, miThermaldActive)
+    }
+
+    private fun applyMiThermaldState() {
+        writeBoolProperty(PROP_MI_THERMALD, miThermaldActive)
+        if (miThermaldActive) {
+            if (enabled) {
+                startService()
+            }
+        } else {
+            // The per-app service only makes sense while mi_thermald runs.
+            stopService()
+            setDefaultThermalProfile()
+        }
+    }
+
+    private fun writeBoolProperty(name: String, value: Boolean) {
+        val desired = if (value) "1" else "0"
+        runCatching {
+            if (SystemProperties.get(name, "") != desired) {
+                dlog(TAG, "writing property $name=$desired")
+                SystemProperties.set(name, desired)
+            }
+        }.onFailure { Log.e(TAG, "Failed to write property $name", it) }
+    }
+
     fun startService() {
-        if (enabled) {
+        if (profilesActive) {
             dlog(TAG, "startService")
             context.startServiceAsUser(serviceIntent, UserHandle.CURRENT)
         }
@@ -220,6 +284,13 @@ private constructor(
         private const val TAG = "ThermalUtils"
         private const val THERMAL_CONTROL = "thermal_control_v2"
         private const val THERMAL_ENABLED = "thermal_enabled"
+        private const val THERMAL_LITTLE_ONLINE = "thermal_little_cores_online"
+        private const val THERMAL_FORCE_PEAK = "thermal_force_peak"
+        private const val THERMAL_MI_THERMALD = "thermal_mi_thermald"
+
+        private const val PROP_LITTLE_ONLINE = "persist.vendor.mt6895_thermal.cpu_little_online"
+        private const val PROP_FORCE_PEAK = "persist.vendor.mt6895_thermal.cpu_peak"
+        private const val PROP_MI_THERMALD = "persist.vendor.mt6895_thermal.mi_thermald"
 
         private const val THERMAL_SCONFIG = "/sys/devices/virtual/thermal/thermal_message/sconfig"
         private const val THERMAL_STATE_OFF = "30" // thermal-per-normal.conf
