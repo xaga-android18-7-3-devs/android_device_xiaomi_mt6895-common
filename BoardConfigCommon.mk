@@ -63,6 +63,12 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 bootconfig
 BOARD_KERNEL_CMDLINE += cgroup_disable=memory
+# XAGA bring-up: clk_ignore_unused was needed while mediatek-drm probed at
+# ~12 s (fw_devlink stuck on the missing mmqos-mt6895 provider) and the generic
+# clock cleanup would have cut the DISP/DSI clocks first.  The display stack now
+# probes at ~1 s, and mediatek,clk-disable-unused is enabled again in the DT, so
+# the upstream cleanup is wanted: no clk_ignore_unused.
+# BOARD_KERNEL_CMDLINE += clk_ignore_unused
 
 # Bootloader
 TARGET_NO_BOOTLOADER := true
@@ -80,16 +86,40 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml
 
 # Kernel
+# XAGA_KERNEL_SRC lets us switch between the known-good android12-5.10 tree and
+# the android18-7.3 port without editing this file:
+#   XAGA_KERNEL_SRC=kernel/xiaomi/mt6895 m bootimage   (5.10 fallback)
+#   m bootimage                                      (7.3 port, default)
+XAGA_KERNEL_SRC ?= kernel/xiaomi/mt6895-android18-7.3
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6895
+TARGET_KERNEL_SOURCE := $(XAGA_KERNEL_SRC)
+ifeq ($(XAGA_KERNEL_SRC),kernel/xiaomi/mt6895)
+# android12-5.10 vendor kernel, clang 12
 TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
-KERNEL_LTO := thin
 TARGET_KERNEL_CONFIG := \
 	gki_defconfig \
 	vendor/xiaomi_mt6895.config \
 	vendor/$(PRODUCT_DEVICE).config
+else
+# ACK android18-7.3, needs llvm >= 17 (min-tool-version.sh)
+TARGET_KERNEL_CLANG_VERSION := r596125
+TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/host/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
+TARGET_KERNEL_RUST_VERSION := 1.93.1
+TARGET_KERNEL_CONFIG := \
+	gki_defconfig \
+	vendor/xiaomi_mt6895.config \
+	vendor/$(PRODUCT_DEVICE).config \
+	vendor/xaga-vendor.config \
+	vendor/xaga-7.3.config
+endif
+# GKI compatibility: gki_defconfig builds without LTO (CONFIG_LTO_NONE=y) and
+# uses gendwarfksyms for the CONFIG_MODVERSIONS CRCs.  Building this tree with
+# thin LTO would force genksyms instead, which computes different CRCs, and the
+# vendor modules would then be rejected by a GKI kernel.  Keep LTO off so the
+# module ABI matches GKI.
+KERNEL_LTO := none
 
 TARGET_KERNEL_DTB := \
     vendor/mediatek/mt6895.dtb \
