@@ -18,6 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'vendor/xiaomi/libmali-r54',
     'device/xiaomi/mt6895-common',
     'hardware/mediatek',
     'hardware/mediatek/libion_mtk',

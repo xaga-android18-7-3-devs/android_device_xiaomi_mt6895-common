@@ -228,3 +228,4 @@ WIFI_FEATURE_SUPPLICANT_11AX := true
 
 # Inherit the proprietary files
 include vendor/xiaomi/mt6895-common/BoardConfigVendor.mk
+include vendor/xiaomi/libmali-r54/BoardConfigVendor.mk

@@ -157,3 +157,8 @@
 # Thermal
 /vendor/bin/mi_thermald                                                   u:object_r:vendor_mi_thermald_exec:s0
 /vendor/bin/mt6895_thermal_ctrl                                        u:object_r:vendor_mt6895_thermal_ctrl_exec:s0
+
+# Mali r54p1 ARM support libraries
+/vendor/lib(64)?/mt[0-9]+[a-z]*/libarm_mali_config_sysprops\.so          u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/mt[0-9]+[a-z]*/libarm_egl_properties_sysprop\.so         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/mt[0-9]+[a-z]*/libarm_gralloc_properties_sysprop\.so     u:object_r:same_process_hal_file:s0
