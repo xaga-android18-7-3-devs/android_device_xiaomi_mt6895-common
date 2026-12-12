@@ -14,6 +14,11 @@ genfscon sysfs /devices/platform/fingerprint/irq                                
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param           u:object_r:vendor_fingerprint_sysfs:s0
 genfscon sysfs /devices/virtual/touch/touch_dev/fod_press_status                        u:object_r:vendor_fingerprint_sysfs:s0
 
+# Haptics
+# The hap driver serves the composed-effect primitives of the stock Qualcomm
+# vibrator HAL through this class node, which the driver creates at run time.
+genfscon sysfs /class/qcom-haptics/primitive_duration                                   u:object_r:sysfs_vibrator:s0
+
 # Power
 genfscon sysfs /devices/platform/11282000.i2c/i2c-12/12-0064/power_supply               u:object_r:sysfs_power_supply:s0
 genfscon sysfs /devices/platform/11282000.i2c/i2c-12/12-0065/power_supply               u:object_r:sysfs_power_supply:s0
