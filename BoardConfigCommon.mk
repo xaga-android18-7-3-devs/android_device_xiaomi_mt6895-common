@@ -36,6 +36,10 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
+# Graphics: Mali r54 provides Vulkan 1.3, so let HWUI use its Vulkan (SkiaVK)
+# pipeline. This also sets ro.hwui.use_vulkan=true in the vendor build.prop.
+TARGET_USES_VULKAN := true
+
 # Boot Image
 BOARD_KERNEL_BASE         := 0x3fff8000
 BOARD_KERNEL_OFFSET       := 0x00008000
