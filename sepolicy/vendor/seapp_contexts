@@ -1,0 +1,12 @@
+# Android 16 puts platform apps in the versioned platform_app_36 domain, but the
+# MTK vendor policy (hal_mtk_bgs camera ISP clients, etc.) is written against the
+# unversioned platform_app domain.  Without this MIUI camera cannot open the MTK
+# ISP HAL session, so JPEG reprocessing never runs and photos are saved at
+# preview resolution only.  Scoped to the camera package so no other platform
+# app changes domain.
+#
+# The name= selector is load-bearing: seapp_contexts entries are matched in
+# precedence order (libselinux android_seapp.c), and an entry of equal precedence
+# loses to the one coming from the platform partition.  Without name= this entry
+# would always be shadowed by plat_seapp_contexts' seinfo=platform rule.
+user=_app seinfo=platform name=com.android.camera domain=platform_app type=app_data_file levelFrom=user
