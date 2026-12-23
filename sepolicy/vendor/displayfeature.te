@@ -1,0 +1,98 @@
+# Xiaomi displayfeature AIDL HAL and legacy displayfeature daemon
+type hal_displayfeature_xiaomi_default, domain;
+type hal_displayfeature_xiaomi_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_displayfeature_xiaomi_default)
+
+type displayfeature, domain;
+type displayfeature_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(displayfeature)
+
+type vendor_displayfeature_service, protected_service, hal_service_type, service_manager_type;
+type vendor_displayfeature_control_service, vndservice_manager_type;
+
+# AIDL HAL service registration / client access
+hal_attribute_service(hal_displayfeature_xiaomi, vendor_displayfeature_service)
+binder_call(hal_displayfeature_xiaomi_client, hal_displayfeature_xiaomi_server)
+binder_call(hal_displayfeature_xiaomi_server, hal_displayfeature_xiaomi_client)
+binder_call(hal_displayfeature_xiaomi_server, servicemanager)
+binder_use(hal_displayfeature_xiaomi_server)
+vndbinder_use(hal_displayfeature_xiaomi_default)
+binder_use(hal_displayfeature_xiaomi_client)
+
+hal_server_domain(hal_displayfeature_xiaomi_default, hal_displayfeature_xiaomi)
+hal_client_domain(hal_graphics_composer_default, hal_displayfeature_xiaomi)
+hal_client_domain(surfaceflinger, hal_displayfeature_xiaomi)
+hal_client_domain(system_server, hal_displayfeature_xiaomi)
+hal_client_domain(system_app, hal_displayfeature_xiaomi)
+hal_client_domain(platform_app, hal_displayfeature_xiaomi)
+hal_client_domain(displayfeature, hal_displayfeature_xiaomi)
+
+# HAL dependencies
+hal_client_domain(hal_displayfeature_xiaomi_default, hal_allocator)
+hal_client_domain(hal_displayfeature_xiaomi_default, hal_mtk_pq)
+hal_client_domain(hal_displayfeature_xiaomi_default, hal_graphics_composer)
+hal_client_domain(displayfeature, hal_graphics_composer)
+
+# Legacy daemon registers DisplayFeatureControl in vndservicemanager
+vndbinder_use(displayfeature)
+binder_use(displayfeature)
+allow displayfeature vendor_displayfeature_control_service:service_manager { add find };
+
+binder_call(displayfeature, system_server)
+binder_call(system_server, displayfeature)
+binder_call(displayfeature, system_app)
+binder_call(system_app, displayfeature)
+binder_call(displayfeature, platform_app)
+binder_call(platform_app, displayfeature)
+binder_call(displayfeature, appdomain)
+binder_call(appdomain, displayfeature)
+binder_call(displayfeature, dumpstate)
+binder_call(dumpstate, displayfeature)
+binder_call(displayfeature, hal_graphics_composer_default)
+binder_call(hal_graphics_composer_default, displayfeature)
+binder_call(displayfeature, hal_displayfeature_xiaomi_default)
+binder_call(hal_displayfeature_xiaomi_default, displayfeature)
+
+# Properties
+set_prop(hal_displayfeature_xiaomi_default, vendor_displayfeature_prop)
+get_prop(hal_displayfeature_xiaomi_default, vendor_displayfeature_prop)
+get_prop(hal_displayfeature_xiaomi_default, vendor_mtk_pq_prop)
+get_prop(hal_displayfeature_xiaomi_default, vendor_mtk_pq_ro_prop)
+get_prop(displayfeature, vendor_displayfeature_prop)
+get_prop(displayfeature, vendor_mtk_pq_prop)
+
+
+get_prop(surfaceflinger, vendor_displayfeature_prop)
+get_prop(system_server, vendor_displayfeature_prop)
+get_prop(system_app, vendor_displayfeature_prop)
+get_prop(platform_app, vendor_displayfeature_prop)
+get_prop(hal_graphics_composer_default, vendor_displayfeature_prop)
+get_prop(mtk_hal_pq, vendor_displayfeature_prop)
+# File / device access
+allow hal_displayfeature_xiaomi_default vendor_file:dir { read open getattr search };
+allow hal_displayfeature_xiaomi_default vendor_file:file { read open getattr map execute };
+allow displayfeature vendor_file:dir { read open getattr search };
+allow displayfeature vendor_file:file { read open getattr map execute };
+
+allow hal_displayfeature_xiaomi_default vendor_displayfeature_device:chr_file rw_file_perms;
+allow hal_displayfeature_xiaomi_default vendor_displayfeature_sysfs:dir r_dir_perms;
+allow hal_displayfeature_xiaomi_default vendor_displayfeature_sysfs:file rw_file_perms;
+allow hal_displayfeature_xiaomi_default graphics_device:dir search;
+allow hal_displayfeature_xiaomi_default graphics_device:chr_file rw_file_perms;
+allow hal_displayfeature_xiaomi_default sensors_device:chr_file r_file_perms;
+allow hal_displayfeature_xiaomi_default sysfs_leds:dir r_dir_perms;
+allow hal_displayfeature_xiaomi_default sysfs_leds:file rw_file_perms;
+allow hal_displayfeature_xiaomi_default sysfs_leds:lnk_file read;
+allow hal_displayfeature_xiaomi_default vendor_data_file:dir create_dir_perms;
+allow hal_displayfeature_xiaomi_default vendor_data_file:file create_file_perms;
+allow hal_displayfeature_xiaomi_default persist_data_file:dir create_dir_perms;
+allow hal_displayfeature_xiaomi_default persist_data_file:file create_file_perms;
+allow hal_displayfeature_xiaomi_default mnt_vendor_file:dir r_dir_perms;
+allow hal_displayfeature_xiaomi_default fwk_sensor_hwservice:hwservice_manager find;
+allow hal_displayfeature_xiaomi_default fwk_sensor_service:service_manager find;
+
+allow displayfeature vendor_displayfeature_device:chr_file rw_file_perms;
+allow displayfeature vendor_displayfeature_sysfs:dir r_dir_perms;
+allow displayfeature vendor_displayfeature_sysfs:file rw_file_perms;
+allow displayfeature graphics_device:dir search;
+allow displayfeature graphics_device:chr_file rw_file_perms;

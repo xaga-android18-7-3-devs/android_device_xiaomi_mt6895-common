@@ -1,0 +1,2 @@
+# Xiaomi displayfeature AIDL HAL
+vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default u:object_r:vendor_displayfeature_service:s0

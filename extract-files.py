@@ -23,6 +23,7 @@ namespace_imports = [
     'hardware/mediatek',
     'hardware/mediatek/libion_mtk',
     'hardware/xiaomi',
+    'vendor/xiaomi/xaga-vndk202504',
 ]
 
 
@@ -148,6 +149,15 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbase_shim.so'),
     'vendor/lib64/libteei_daemon_vfs.so': blob_fixup()
         .add_needed('liblog.so'),
+    # Old VNDK 31 display ABI compatibility for media C2 / HIDL MMS blobs.
+    # The new 13T libdpframework/libaiselector live in xaga-vndk202504 for
+    # the new display stack; these old consumers need the old signatures.
+    ('vendor/lib64/libdpframework_v31.so', 'vendor/lib/libdpframework_v31.so'): blob_fixup()
+        .replace_needed('libaiselector.so', 'libaiselector_v31.so'),
+    'vendor/lib/libdpframework_v31.so': blob_fixup()
+        .replace_needed('vendor.mediatek.hardware.pq@2.0.so', 'vendor.mediatek.hardware.pq@2.0_v31.so'),
+    ('vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so', 'vendor/lib/hw/vendor.mediatek.hardware.mms@1.6-impl.so', 'vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework_v31.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

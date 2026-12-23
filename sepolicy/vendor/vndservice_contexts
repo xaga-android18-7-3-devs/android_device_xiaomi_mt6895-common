@@ -1,0 +1,2 @@
+# Xiaomi displayfeature legacy control service
+DisplayFeatureControl u:object_r:vendor_displayfeature_control_service:s0
