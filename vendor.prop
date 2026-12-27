@@ -114,6 +114,9 @@ ro.vendor.mtk_data_config=1
 # Media
 debug.stagefright.c2inputsurface=-1
 media.c2.dmabuf.padding=3072
+# Use the Aristotle AIDL Codec2 HAL stack on the Android 18 media framework.
+# vendor_init is allowed to write codec2_config_prop.
+media.c2.hal.selection=aidl
 ro.vendor.hdr10plus.enable=1
 ro.vendor.jpeg_decode_sw_opt=2
 ro.vendor.mtk_mvpu_security_support=0
