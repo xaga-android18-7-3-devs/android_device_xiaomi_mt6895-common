@@ -84,10 +84,6 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.mediatek \
     android.hardware.boot-service.mediatek_recovery
 
-# Bluetooth
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek
-
 # Connectivity
 PRODUCT_PACKAGES += \
     conninfra_loader
@@ -215,14 +211,18 @@ PRODUCT_PACKAGES += \
     fstab.mt6895.vendor_ramdisk \
     fstab.zram \
     init.batterysecret.rc \
+    init.connfem.rc \
     init.connectivity.rc \
+    init.conninfra.rc \
     init.fingerprint.rc \
+    init.fmradio_drv.rc \
     init.mi_thermald.rc \
     init.mt6895.rc \
     init.mt6895.power.rc \
     init.mt6895.usb.rc \
     init.mtkgki.rc \
     init.sensor_2_0.rc \
+    init.wlan_drv.rc \
     ueventd.mt6895.rc
 
 PRODUCT_COPY_FILES += \
@@ -362,7 +362,6 @@ $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     hostapd \
-    libwifi-hal-wrapper \
     android.hardware.wifi-service \
     wlan_assistant
 
@@ -370,7 +369,7 @@ PRODUCT_PACKAGES += \
     NcmTetheringOverlay
 
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
+    $(LOCAL_PATH)/configs/wifi/vendor_hals/libwifi-hal-mtk.xml:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/vendor_hals/libwifi-hal-mtk.xml
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/mt6895-common/mt6895-common-vendor.mk)

@@ -138,24 +138,6 @@ vendor/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml
 vendor/etc/audio_param/Volume_AudioParam.xml
 vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
-# Bluetooth
-vendor/etc/init/init.bt_drv.rc
-vendor/firmware/BT_FW.cfg
-vendor/firmware/soc7_0_ram_bt_1b_t_1_hdr.bin
-vendor/lib64/libbluetooth_mtk.so
-vendor/lib64/libbluetooth_mtk_pure.so
-vendor/lib64/libbt-vendor.so
-
-# Bluetooth (A2DP)
-vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.2-impl.so
-vendor/lib64/libbluetooth_audio_session_mediatek.so
-
-# Connectivity
-vendor/etc/init/init.connfem.rc
-vendor/etc/init/init.conninfra.rc
-vendor/firmware/conninfra.cfg
-vendor/firmware/soc7_0_ram_mcu_1b_t_1_hdr.bin
-
 # ConsumerIR
 vendor/lib64/hw/consumerir.common.so
 
@@ -190,43 +172,6 @@ vendor/lib64/libmfido_isee.so
 
 # Gatekeeper
 vendor/lib64/hw/gatekeeper.beanpod.so
-
-# GNSS
-vendor/bin/hw/android.hardware.gnss-service.mediatek
-vendor/bin/mnld
-vendor/bin/mtk_agpsd
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_ATnT_Mexico.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_ATnT_US.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_CMCC.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_CT.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_CU.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Claro_Colombia.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Claro_Peru.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Entel_Peru.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_KDDI.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SK_Telecom.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SoftBank.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Sprint.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_T-Mobile_US.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM1.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM2.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml
-vendor/etc/gnss/agps_profiles_conf2.xml
-vendor/etc/init/android.hardware.gnss-service.mediatek.rc
-vendor/etc/init/init.gps_drv.rc
-vendor/etc/init/init.gps_pwr.rc
-vendor/etc/init/init.gps_scp.rc
-vendor/etc/init/mtk_agpsd_p.rc
-vendor/etc/vintf/manifest/gnss-default.xml:vendor/etc/vintf/manifest/gnss-mtk.xml
-vendor/etc/vintf/manifest/gnss@2.1-service.xml
-vendor/etc/slp_conf
-vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so
-vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so
-vendor/lib64/hw/gps.default.so
-vendor/lib64/mt6895/libDR.so;SYMLINK=vendor/lib64/libDR.so
-vendor/lib64/mt6895/libmnl.so:vendor/lib64/mt6895/libmnl_mtk.so;SYMLINK=vendor/lib64/libmnl_mtk.so;FIX_SONAME
-vendor/lib64/librpc.so
-vendor/lib64/libviagpsrpc.so
 
 # HotwordEnrollment
 product/priv-app/HotwordEnrollmentOKGoogleRISCV/HotwordEnrollmentOKGoogleRISCV.apk
@@ -421,7 +366,6 @@ vendor/bin/nvram_daemon
 vendor/etc/init/nvram_daemon.rc
 vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
 vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
-vendor/lib64/libconnfem.so
 vendor/lib64/libcustom_nvram.so
 vendor/lib64/libfile_op.so
 vendor/lib64/libhwm.so
@@ -491,11 +435,8 @@ system_ext/app/EngineerMode/EngineerMode.apk|e34588606d108ea5aa154f55460fd46c8bb
 system_ext/lib64/libem_aoltest_jni.so|66b7aaf4eac090a780400dcc35e8b1acb5d10ebe
 system_ext/lib64/libem_bleoffload_jni.so|06f572dfe125f765b1bed18baf4de2c5b9d11a26
 system_ext/lib64/libem_support_jni.so|b7d3b3bfa079b6bca9acb0a7c054a7a234d92818
-system_ext/lib64/libem_wifi_jni.so|c0d02ba0d755ff8c33dcbfe79c4107dcf91df398
 vendor/bin/em_hidl|973b6f8728f4f6f74250fe83fbfde4f7bffc216f
 vendor/etc/init/em_hidl_user.rc|bdb5893df3e78d2d2adaf72bc7e56dfeee0be308
-vendor/lib64/libbluetooth_relayer.so|1614bf298f6c000baf84df5f6f1b53a6c8465a57
-vendor/lib64/libbluetoothem_mtk.so|37265565d04c0b52d126c803e09e2d7b67ca34bf
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so|238723b79a4e42e0d566a5cf1100e5e09dd20da9
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so|6c3c4bf708a55dedaa7227f32411cf790967a3ca
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.2.so|989aafe0e845a46c9efe9fd8260a829d476ea37d
@@ -541,13 +482,6 @@ vendor/lib64/libthha.so
 vendor/lib64/libthhclient.so
 vendor/lib64/vendor.microtrust.hardware.thh@2.0.so
 vendor/lib64/wechat.beanpod.so
-
-# Wi-Fi
-vendor/etc/init/init.wlan_drv.rc
-vendor/etc/wifi/passpointProfile.conf
-vendor/firmware/WIFI_RAM_CODE_soc7_0_1b_t_1.bin
-vendor/firmware/soc7_0_ram_wmmcu_1b_t_1_hdr.bin
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 
 # 32-bit blobs
 vendor/lib/hw/audio.r_submix.mediatek.so;SYMLINK=vendor/lib/hw/audio.r_submix.mt6895.so
@@ -636,7 +570,6 @@ vendor/lib/vendor.mediatek.hardware.neuropilot.agent@1.0.so
 vendor/lib/vendor.mediatek.hardware.neuropilot.agent@1.1.so
 vendor/lib/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 vendor/lib/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
-vendor/lib/libconnfem.so
 vendor/lib/libcustom_nvram.so
 vendor/lib/libfile_op.so
 vendor/lib/libnvram.so

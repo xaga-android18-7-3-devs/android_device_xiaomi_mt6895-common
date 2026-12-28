@@ -37,4 +37,3 @@ service mnld /vendor/bin/mnld
     capabilities WAKE_ALARM
     group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
     socket mnld stream 660 gps system
-
