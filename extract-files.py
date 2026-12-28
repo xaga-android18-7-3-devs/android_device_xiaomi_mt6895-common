@@ -59,8 +59,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('libmpbase.so'),
     ('vendor/bin/hw/android.hardware.gnss-service.mediatek', 'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so'): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
-    'vendor/lib64/hw/sensors.mediatek.V2.0.so': blob_fixup()
-       .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/bin/mnld' : blob_fixup()
         .replace_needed('libmnl.so', 'libmnl_mtk.so'),
     'vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod': blob_fixup()
