@@ -4,4 +4,6 @@ type vendor_camera_data_file, data_file_type, file_type;
 r_dir_file(mtk_hal_camera, camera_persist_file)
 
 rw_dir_file(mtk_hal_camera, vendor_camera_data_file)
+allow mtk_hal_camera vendor_camera_data_file:dir { add_name remove_name rmdir write };
+allow mtk_hal_camera vendor_camera_data_file:file { create rename unlink };
 rw_dir_file(mtk_hal_camera, sysfs_therm)
