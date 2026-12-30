@@ -175,42 +175,7 @@ product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk
 system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
-# IMS - from Pacman B4.1-260813-0941
-system_ext/bin/vtservice|4a8759f67cc4f238983c57193d88d1cc13956e06
-system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc|d1bad63ed1e5dc8cbf02c5ec37022a7753330729
-system_ext/etc/sysconfig/com.mediatek.ims.config.xml|6899a013c6dfd293b616be7dde19b0f1455ce3a6
-system_ext/framework/mediatek-ims-base.jar:system/framework/mediatek-ims-base.jar;BOOT_JAR|379037af7466fd3a25afd95cedecdfe005afe839
-system_ext/framework/mediatek-ims-extension-plugin.jar|a355792e0ad157f927df2a3f9a36c0196e828cd6
-system_ext/framework/mediatek-telephony-base.jar:system/framework/mediatek-telephony-base.jar;BOOT_JAR|138a5b5600a8a46e8d407d2654bee0c21d742624
-system_ext/lib/libmtk_vt_wrapper.so|4377acf57cc309234157e69c3197bd4d9ea7f691
-system_ext/lib/libvcodec_cap.so|8f16190d071b853d811554b322ba18aa8e5c140b
-system_ext/lib/libvcodec_capenc.so|7c861e46b8e6f1df39814154e9ca8a348a52a5c1
-system_ext/lib/vendor.mediatek.hardware.videotelephony-V1-ndk.so|f433d984183829d45124e80651e0237083690d22
-system_ext/lib/vendor.mediatek.hardware.videotelephony@1.0.so|075a7addbac72615bccd700cbfb1b87583dfc598
-system_ext/lib64/libcomutils.so|a2b7e7ed78b1d609f8c6ccbbfc5d59d12ad55a09
-system_ext/lib64/libimsma.so|42431f6f0a71881aeae103e03bb4a91ca0cb0e2a|e5d60105af8cee1433f3ba1762168cf35948846f
-system_ext/lib64/libimsma_adapt.so|2d19ab68fa39b9f4eb24be744ae18ca98f70b767
-system_ext/lib64/libimsma_rtp.so|6574294e15fa79920afc7fa86c24e5bc98beef6f
-system_ext/lib64/libimsma_socketwrapper.so|fc633e26c872cfd795fa40ab8cea4ca7cdd748b2
-system_ext/lib64/libmtk_vt_service.so|bb983dc90deba3901d2151634c7626737dc46ec3
-system_ext/lib64/libmtk_vt_wrapper.so|d94b88ad574507397ee2a58c5a7cb012e91ab91c
-system_ext/lib64/libsignal.so|38ab61c18cedce065ff16cbc71dbdf15681538f3
-system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so;FIX_SONAME|f4b755e06b7cb6698839c01e0b7abbad595393a4|8d7f84f33e136d961d33bd6a628ebaafca0af8ac
-system_ext/lib64/libsource.so|c3cc681e00ee44dc2d132d27ad65a3707d11f2d0
-system_ext/lib64/libvcodec_cap.so|55ae86b76923218bf937205945e7cccc0a95ff8b
-system_ext/lib64/libvcodec_capenc.so|013f0131a424f8c2fc3815b02e466bc03a197324
-system_ext/lib64/libvt_avsync.so|769fde91710ad6dc7d757fefd8aa0524090e17b1
-system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so|8b13966bdf703d2eae99d4f65a2e77fbd939064c
-system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|93f6c2616998737cc11a27bdee3fc646e6f4b7ce
-system_ext/priv-app/ImsService/ImsService.apk|2ab7de89728b43c3bf78a395153323e12470264d|3d47b56a0c103b2c2a57ac94852946852e27234e
-system_ext/priv-app/MtkGbaService/MtkGbaService.apk|f7b8f38c7fb81dd47c30d6feee63ce8ff2f00fd4
-system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk|d20b88c787fed1348ae8709bf24e99537067ac6d
-
-# IMS
-vendor/bin/hw/vtservice_hidl
-vendor/etc/init/init.vtservice_hidl.rc
-vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
+# IMS: moved to the Aristotle VNDK 202504 stack in vendor/xiaomi/xaga-vndk202504
 
 # Keymint
 vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod;DISABLE_DEPS
@@ -252,85 +217,22 @@ vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml
 # NFC Firmware
 vendor/lib64/libsn100u_fw.so
 
-# NVRAM
-vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
-vendor/bin/nvram_daemon
-vendor/etc/init/nvram_daemon.rc
-vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
-vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
-vendor/lib64/libcustom_nvram.so
-vendor/lib64/libfile_op.so
-vendor/lib64/libhwm.so
-vendor/lib64/libnvram.so
-vendor/lib64/libnvram_sec.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
+# NVRAM: moved to the Aristotle VNDK 202504 stack in vendor/xiaomi/xaga-vndk202504
 
 # Power
 
 # Public libraries
 vendor/etc/public.libraries.txt
 
-# Radio
-vendor/bin/hw/mtkfusionrild
-vendor/bin/ccci_mdinit
-vendor/bin/ccci_rpcd
-vendor/etc/init/init.cccimdinit.rc
-vendor/etc/init/init.cccirpcd.rc
-vendor/etc/init/mtkrild.rc
-vendor/etc/ecc_list.xml
-vendor/etc/ecc_list_preference.xml
-vendor/etc/special_pws_channel.xml
-vendor/etc/vendor-apns-conf.xml
-vendor/etc/virtual-spn-conf-by-efgid1.xml
-vendor/etc/virtual-spn-conf-by-efpnn.xml
-vendor/etc/virtual-spn-conf-by-efspn.xml
-vendor/etc/virtual-spn-conf-by-imsi.xml
-vendor/lib64/libcares_naptr.so
-vendor/lib64/libcarrierconfig.so
-vendor/lib64/libccci_util.so
-vendor/lib64/libforkexecwrap.so
-vendor/lib64/libgwsdv2-ril.so
-vendor/lib64/libgwsdv3-ril.so
-vendor/lib64/libifcutils_mtk.so
-vendor/lib64/libmipc.so
-vendor/lib64/libmnetlink_v104.so
-vendor/lib64/libmtk-fusion-ril-prop-vsim.so
-vendor/lib64/libmtk-ril.so
-vendor/lib64/libmtkares.so
-vendor/lib64/libmtkconfig.so
-vendor/lib64/libmtkconfigutils.so
-vendor/lib64/libmtkcutils.so
-vendor/lib64/libmtkhardware_legacy.so
-vendor/lib64/libmtkmipc-ril.so
-vendor/lib64/libmtknetcap.so
-vendor/lib64/libmtknetutils.so
-vendor/lib64/libmtkproperty.so
-vendor/lib64/libmtkrillog.so
-vendor/lib64/libmtkrilutils.so
-vendor/lib64/libmtksysutils.so
-vendor/lib64/libmtktinyxml.so
-vendor/lib64/libmtkutils.so
-vendor/lib64/libratconfig.so
-vendor/lib64/librilfusion.so
-vendor/lib64/libstorage_otp.so
-vendor/lib64/libsysenv.so
-vendor/lib64/libtrm.so
-vendor/lib64/libvia-ril.so
-vendor/lib64/libviamipc-ril.so
-vendor/lib64/libwpfa.so
+# Radio / IMS: moved to the Aristotle VNDK 202504 stack in vendor/xiaomi/xaga-vndk202504
 
-# Radio (Engineer Mode) - from plato V14.0.7.0.ULQMIXM
-system_ext/app/EngineerMode/EngineerMode.apk|e34588606d108ea5aa154f55460fd46c8bbd677c
-system_ext/lib64/libem_aoltest_jni.so|66b7aaf4eac090a780400dcc35e8b1acb5d10ebe
-system_ext/lib64/libem_bleoffload_jni.so|06f572dfe125f765b1bed18baf4de2c5b9d11a26
-system_ext/lib64/libem_support_jni.so|b7d3b3bfa079b6bca9acb0a7c054a7a234d92818
-vendor/bin/em_hidl|973b6f8728f4f6f74250fe83fbfde4f7bffc216f
-vendor/etc/init/em_hidl_user.rc|bdb5893df3e78d2d2adaf72bc7e56dfeee0be308
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so|238723b79a4e42e0d566a5cf1100e5e09dd20da9
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so|6c3c4bf708a55dedaa7227f32411cf790967a3ca
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.2.so|989aafe0e845a46c9efe9fd8260a829d476ea37d
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.3.so|cdf35668f34df78a4e83a04c5d3575c476d4ab5d
+# Engineer Mode HIDL (xaga stock; the Aristotle EngineerMode app still uses it)
+vendor/bin/em_hidl
+vendor/etc/init/em_hidl_user.rc
+vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so
+vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so
+vendor/lib64/vendor.mediatek.hardware.engineermode@1.2.so
+vendor/lib64/vendor.mediatek.hardware.engineermode@1.3.so
 
 # Secure Element
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
@@ -414,10 +316,3 @@ vendor/lib/libxlog.so
 vendor/lib/vendor.mediatek.hardware.audio@8.1.so
 vendor/lib/libion_mtk.so
 vendor/lib/libudf.so
-vendor/lib/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
-vendor/lib/libcustom_nvram.so
-vendor/lib/libfile_op.so
-vendor/lib/libnvram.so
-vendor/lib/libnvram_sec.so
-vendor/lib/vendor.mediatek.hardware.nvram@1.0.so
-vendor/lib/vendor.mediatek.hardware.nvram@1.1.so

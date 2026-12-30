@@ -488,3 +488,6 @@
 /(vendor|system/vendor)/lib(64)?/(mt6895/)?vendor\.xiaomi\.hardware\.aidlbgservice-V1-ndk\.so u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib(64)?/(mt6895/)?libcom\.xiaomi\.mizone\.postprocinterface\.so u:object_r:same_process_hal_file:s0
 /(odm|vendor/odm)/lib(64)?/libalCFR\.so u:object_r:same_process_hal_file:s0
+
+# CCCI modem filesystem (relocated from /data/vendor_de/md for Android 17).
+/data/vendor/md(/.*)? u:object_r:data_vendor_de_md_file:s0

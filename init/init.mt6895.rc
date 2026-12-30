@@ -84,6 +84,12 @@ on post-fs
 on post-fs-data
     wait_for_prop vendor.all.modules.ready 1
 
+    # Aristotle's CCCI stack opens the modem partition as modem[_slot].
+    # xaga calls the partition md1img[_slot].
+    wait /dev/block/by-name/md1img${ro.boot.slot_suffix}
+    symlink /dev/block/by-name/md1img${ro.boot.slot_suffix} /dev/block/by-name/modem
+    symlink /dev/block/by-name/md1img${ro.boot.slot_suffix} /dev/block/by-name/modem${ro.boot.slot_suffix}
+
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg

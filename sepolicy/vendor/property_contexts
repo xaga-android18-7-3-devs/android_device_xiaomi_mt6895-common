@@ -92,3 +92,15 @@ ro.vendor.notify_brightness.enable         u:object_r:vendor_displayfeature_prop
 ro.vendor.display.video_or_camera_fps.support        u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.displayfeature.dump u:object_r:vendor_displayfeature_prop:s0
 init.svc.vendor.displayfeatureaidl-hal u:object_r:vendor_displayfeature_prop:s0
+
+# RIL device identity properties (Aristotle RIL stack)
+ro.vendor.oem.imei                           u:object_r:vendor_deviceid_prop:s0
+ro.vendor.oem.imei1                          u:object_r:vendor_deviceid_prop:s0
+ro.vendor.oem.imei2                          u:object_r:vendor_deviceid_prop:s0
+ro.vendor.oem.meid                           u:object_r:vendor_deviceid_prop:s0
+ro.vendor.oem.serialno                       u:object_r:vendor_deviceid_prop:s0
+ro.vendor.imeisv                             u:object_r:vendor_deviceid_prop:s0
+persist.vendor.radio.imei                    u:object_r:vendor_deviceid_prop:s0
+ro.vendor.oem.sno                            u:object_r:vendor_sno_prop:s0
+ro.vendor.oem.psno                           u:object_r:vendor_sno_prop:s0
+ro.vendor.oem.ctacode                        u:object_r:vendor_sno_prop:s0
